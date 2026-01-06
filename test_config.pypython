@@ -1,0 +1,1 @@
+print(f"Pre‡o: R$ {Config.MONTHLY_PRICE}")  -c "from config import Config; print('? config.py FUNCIONA!'); print('Chave:', Config.SECRET_KEY); print('Preco: R$', Config.MONTHLY_PRICE)"

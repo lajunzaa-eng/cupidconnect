@@ -1,0 +1,11 @@
+        <p>{{ user.bio }}</p> 
+        <button class="like-btn">?? Curtir</button> 
+    </div> 
+    <h2>?? Fotos</h2> 
+    <div class="photos"> 
+        {% for photo in photos %} 
+        <img src="{{ photo.url }}" alt="Foto {{ loop.index }}"> 
+        {% endfor %} 
+    </div> 
+</body> 
+</html> 

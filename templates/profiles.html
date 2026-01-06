@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Perfis</title>
+</head>
+<body>
+<h1>Perfis</h1>
+<a href="/dashboard"> Voltar</a>
+
+{% if users and users.items %}echo {% for user in users.items %}echo <div style="border:1px solid blue; padding:10px; margin:10px;">
+<h3>{{ user.name }}</h3>
+<p>Idade: {{ user.age }}</p>
+</div>
+{% endfor %}echo {% else %}echo <p>Nenhum perfil encontrado.</p>
+{% endif %}echo.
+</body>
+</html>

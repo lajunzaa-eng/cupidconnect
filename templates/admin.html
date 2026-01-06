@@ -1,0 +1,64 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Admin - CupidConnect</title> 
+    <style>body{font-family:Arial;margin:0;}.admin-header{background:#333;color:white;padding:20px;}.admin-nav{background:#444;padding:10px;}.admin-nav a{color:white;text-decoration:none;margin-right:20px;padding:8px 15px;border-radius:4px;}.admin-nav a:hover{background:#555;}.container{padding:20px;}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:20px 0;}.stat-card{background:#f8f9fa;padding:15px;border-radius:8px;border-left:4px solid #007bff;}.logout-btn{background:#dc3545;color:white;border:none;padding:8px 15px;border-radius:5px;cursor:pointer;float:right;}table{width:100%;border-collapse:collapse;margin-top:20px;}th,td{padding:12px;text-align:left;border-bottom:1px solid #ddd;}th{background:#f8f9fa;}</style> 
+</head> 
+<body> 
+    <div class="admin-header"> 
+        <h1>??? Painel Administrativo</h1> 
+        <button class="logout-btn" onclick="window.location.href='/logout'">?? Sair</button> 
+    </div> 
+    <div class="admin-nav"> 
+        <a href="/admin/dashboard">?? Dashboard</a> 
+        <a href="/admin/users">?? Usu†rios</a> 
+        <a href="/admin/matches">?? Matches</a> 
+        <a href="/admin/reports">?? Relat¢rios</a> 
+        <a href="/admin/settings">?? Configuraá‰es</a> 
+    </div> 
+    <div class="container"> 
+        <h2>?? Vis∆o Geral</h2> 
+        <div class="stats"> 
+            <div class="stat-card"> 
+                <h3>{{ total_users }}</h3> 
+                <p>Usu†rios Totais</p> 
+            </div> 
+            <div class="stat-card"> 
+                <h3>{{ active_users }}</h3> 
+                <p>Usu†rios Ativos</p> 
+            </div> 
+            <div class="stat-card"> 
+                <h3>{{ total_matches }}</h3> 
+                <p>Matches</p> 
+            </div> 
+            <div class="stat-card"> 
+                <h3>R$ {{ revenue }}</h3> 
+                <p>Receita</p> 
+            </div> 
+        </div> 
+        <h2>?? Usu†rios Recentes</h2> 
+        <table> 
+            <thead> 
+                <tr> 
+                    <th>ID</th> 
+                    <th>Nome</th> 
+                    <th>Email</th> 
+                    <th>Data de Registro</th> 
+                    <th>Status</th> 
+                </tr> 
+            </thead> 
+            <tbody> 
+                {% for user in recent_users %} 
+                <tr> 
+                    <td>{{ user.id }}</td> 
+                    <td>{{ user.name }}</td> 
+                    <td>{{ user.email }}</td> 
+                    <td>{{ user.created_at }}</td> 
+                    <td><span style="color:green;">? Ativo</span></td> 
+                </tr> 
+                {% endfor %} 
+            </tbody> 
+        </table> 
+    </div> 
+</body> 
+</html> 
